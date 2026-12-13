@@ -22,8 +22,11 @@ jobs:
           persist-credentials: false
       - name: Package the playable files
         run: |
-          mkdir site
-          cp -R index.html credits.txt tile.png Build site/
+          mkdir -p site/Build
+          cp index.html credits.txt tile.png site/
+          cp Build/*.js site/Build/
+          prefix="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/Build"
+          sed -i "s|Build/Web.data|$prefix/Web.data|g;s|Build/Web.wasm|$prefix/Web.wasm|g" site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
