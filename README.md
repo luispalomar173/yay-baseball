@@ -1,6 +1,8 @@
 # Yay Baseball
 
-[Play Yay Baseball](https://luispalomar173.github.io/yay-baseball/)
+[Download Yay Baseball](https://github.com/luispalomar173/yay-baseball/releases/latest/download/Yay-Baseball.html) · [GitHub Pages](https://luispalomar173.github.io/yay-baseball/)
+
+Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unavailable, the download runs the same game. Use Franchise → Export and Load to move a team between versions.
 
 Play a quick game or take a team from the sandlot to the majors. Use a desktop browser with a keyboard and mouse or trackpad.
 
