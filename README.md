@@ -4,7 +4,15 @@
 
 Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unavailable, the download runs the same game. Use Franchise → Export and Load to move a team between versions.
 
-Play a quick game or take a team from the sandlot to the majors. Use a desktop browser with a keyboard and mouse or trackpad.
+Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
+
+## Touch controls
+
+- **Batting** — Select Normal, Contact, Power, or Bunt along the bottom. Tap anywhere on the field when the ball arrives. Aiming is automatic. With Bunt selected, tap once before the pitch reaches the plate to square up.
+- **Pitching** — Choose a pitch at the bottom, then tap the spot where you want it to land. You can aim outside the strike zone.
+- **Pause** — Tap II to pause or simulate ahead.
+
+## Desktop controls
 
 - **Batting** — Aim with the pointer. A swings normally, S favors contact, D swings for power, and holding F bunts.
 - **Pitching** — Aim with the pointer and press A, S, D, or F to throw the corresponding pitch. Press B for the bullpen.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yay Baseball · Juniper Park</title>
 <link rel="icon" type="image/png" href="tile.png">
 <link rel="apple-touch-icon" href="tile.png">
 <meta property="og:title" content="Yay Baseball">
-<meta property="og:description" content="Play a quick game or build your franchise from the sandlot to the majors. Bring a keyboard and mouse or trackpad.">
+<meta property="og:description" content="Play a quick game or build your franchise from the sandlot to the majors. Play with touch or a keyboard and mouse.">
 <meta property="og:image" content="https://luispalomar173.github.io/yay-baseball/tile.png">
 <meta property="og:image:alt" content="Yay Baseball gold Y and baseball">
 <meta property="og:url" content="https://luispalomar173.github.io/yay-baseball/">
@@ -32,15 +32,52 @@ i:before,i:after{content:"";position:absolute;border:.045em dashed #ff4735;borde
 i:after{left:.48em}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){i{animation:none}}
+html,body{overflow:hidden;overscroll-behavior:none}
+canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+aside{display:none}
+@media(pointer:coarse){
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template-columns:minmax(0,1fr)}
+ main{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.6));box-shadow:none}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ aside{display:block;position:absolute;top:calc(50% + 32vw + 12px);text-align:center;font-size:14px;line-height:1.55;color:#fff6e4;pointer-events:none}
+}
 </style></head>
-<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main>
+<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Pick a swing, then tap the field to swing.<br>Pick a pitch, then tap your target.</aside>
 <script src="Build/Web.loader.js"></script>
 <script>
 const game=document.getElementById('game')
+let touchPlay=matchMedia('(pointer:coarse)').matches
+function control(point){
+ if(window.sprint)window.sprint.SendMessage('Yay Baseball','TouchPlay',point)
+}
+game.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return
+ if(e.pointerType==='mouse'){
+  if(touchPlay){touchPlay=false;control(-1)}
+  return
+ }
+ touchPlay=true
+ const r=game.getBoundingClientRect()
+ const x=Math.floor(1152*(e.clientX-r.left)/r.width)
+ const y=Math.floor(720*(e.clientY-r.top)/r.height)
+ if(x>=0&&x<1152&&y>=0&&y<720)control(y*2048+x)
+},{capture:true})
+game.addEventListener('contextmenu',event=>event.preventDefault())
 const desktop=location.hostname==='127.0.0.1'
 const slot='yay-baseball.franchise.v1'
 let saved=null
-window.parkSignal=path=>{if(desktop)fetch(path).catch(()=>{})}
+let fieldReady=false
+function revealGame(){
+ if(!fieldReady||!window.sprint)return
+ if(touchPlay)control(0)
+ document.getElementById('loading')?.remove()
+ game.focus()
+}
+window.parkSignal=path=>{
+ if(path==='/frame'){fieldReady=true;requestAnimationFrame(revealGame)}
+ if(desktop)fetch(path).catch(()=>{})
+}
 let pending=Promise.resolve()
 window.parkState=1
 window.savePark=text=>{
@@ -89,6 +126,9 @@ window.importSeason=()=>{
  }
  modal.showModal()
 }
+function buildAsset(url){
+ return location.hostname.endsWith('.github.io')?url+'?v=touch-1':url
+}
 async function loadPark(){
  try{
   if(!desktop){
@@ -100,7 +140,7 @@ async function loadPark(){
   window.parkBook=await response.json()
   }
  }catch{window.parkState=-1}
- createUnityInstance(game,{dataUrl:'Build/Web.data',frameworkUrl:'Build/Web.framework.js',codeUrl:'Build/Web.wasm',streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:1},p=>document.getElementById('bar').value=p).then(instance=>{window.sprint=instance;document.getElementById('loading').remove();game.focus();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})
+ createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:touchPlay?Math.min(2,window.devicePixelRatio||1,1152/game.clientWidth):1},p=>document.getElementById('bar').value=p).then(instance=>{window.sprint=instance;if(fieldReady)revealGame();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})
 }
 loadPark()
 if(desktop)setInterval(()=>window.parkSignal('/heartbeat'),30000)
