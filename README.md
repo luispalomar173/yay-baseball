@@ -6,6 +6,12 @@ Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unav
 
 Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
 
+## On the field
+
+Runners decide automatically whether to take an extra base or tag up. Speed affects how fast they get there. Contact and Speed help them judge close plays. Glove ratings affect pickup and tag time, and Arm affects how quickly the throw reaches the base.
+
+Watch for the play at the bag. On a force, the defense needs the ball at the base first. On a tag play, the fielder also needs time to apply the tag. A foul ball leaves the runners where they started. A two-strike foul bunt is a strikeout.
+
 ## Touch controls
 
 - **Batting** — Select Normal, Contact, Power, or Bunt along the bottom. Tap anywhere on the field when the ball arrives. Aiming is automatic. With Bunt selected, tap once before the pitch reaches the plate to square up.
