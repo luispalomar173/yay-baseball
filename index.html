@@ -9,22 +9,22 @@
 <meta property="og:image:alt" content="Yay Baseball gold Y and baseball">
 <meta property="og:url" content="https://luispalomar173.github.io/yay-baseball/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#16132f">
+<meta name="theme-color" content="#0b1832">
 <meta name="description" content="Play quick games or build a franchise in this comic-book baseball sim. Pitch, swing, and climb the leagues in your browser.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(#383260 1.2px,transparent 1.5px) 0 0/7px 7px,#16132f;color:#fff6e4;font:900 16px system-ui}
-main{position:relative;width:min(100vw,160vh,1536px);aspect-ratio:1.6;overflow:hidden;background:#16132f;box-shadow:0 0 0 3px #16132f,0 0 0 5px #fff6e4,9px 10px #ff4735}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;background:radial-gradient(#1b3552 1.2px,transparent 1.5px) 0 0/7px 7px,#0b1832;color:#fff6e4;font:900 16px system-ui}
+main{position:relative;width:min(100vw,160vh,1536px);aspect-ratio:1.6;overflow:hidden;background:#0b1832;box-shadow:0 0 0 3px #0b1832,0 0 0 5px #fff6e4,9px 10px #ff4735}
 canvas{width:100%;height:100%;display:block;outline:none}
-section{position:absolute;inset:0;display:grid;isolation:isolate;place-content:center;justify-items:center;background:repeating-conic-gradient(from 4deg,#3a326400 0 9deg,#3a326440 9deg 12deg),radial-gradient(#514786 1px,transparent 1.6px) 0 0/7px 7px,#211d47}
-section:before{content:"";position:absolute;z-index:-1;width:118%;height:34%;left:-9%;top:29%;transform:rotate(-6deg);background:#16132f;border-top:5px solid #ff4735;border-bottom:6px solid #fff6e4;box-shadow:0 8px #ff4735}
+section{position:absolute;inset:0;display:grid;isolation:isolate;place-content:center;justify-items:center;background:repeating-conic-gradient(from 4deg,#375a8200 0 9deg,#375a8240 9deg 12deg),radial-gradient(#294564 1px,transparent 1.6px) 0 0/7px 7px,#172945}
+section:before{content:"";position:absolute;z-index:-1;width:118%;height:34%;left:-9%;top:29%;transform:rotate(-6deg);background:#0b1832;border-top:5px solid #ff4735;border-bottom:6px solid #fff6e4;box-shadow:0 8px #ff4735}
 h1{margin:.2em 0 .56em;transform:rotate(-6deg) skewX(-10deg);font:1000 min(8.5vw,13.6vh,124px)/1 system-ui;letter-spacing:-.06em;text-shadow:.046em .052em #ff4735}
 b{color:#ffc441}
-small,section span{font-size:clamp(10px,min(1.6vw,2.55vh),22px);letter-spacing:.1em;padding:.24em .94em;max-width:88vw;overflow-wrap:anywhere}
+small,section span{font-size:clamp(11px,min(1.6vw,2.55vh),22px);letter-spacing:.1em;padding:.24em .94em;max-width:88vw;overflow-wrap:anywhere}
 small{background:#ff4735;transform:rotate(-6deg) skewX(-10deg)}
-section span{background:#16132f;transform:skewX(-9deg);text-transform:uppercase}
-progress{width:70%;appearance:none;overflow:hidden;transform:skewX(-12deg);height:clamp(10px,2.4vh,25px);background:#16132f;border:3px solid #fff6e4;margin:.65em;box-shadow:4px 4px #16132f}
-progress::-webkit-progress-bar{background:#16132f}
+section span{background:#0b1832;transform:skewX(-9deg);text-transform:uppercase}
+progress{width:70%;appearance:none;overflow:hidden;transform:skewX(-12deg);height:clamp(10px,2.4vh,25px);background:#0b1832;border:3px solid #fff6e4;margin:.65em;box-shadow:4px 4px #0b1832}
+progress::-webkit-progress-bar{background:#0b1832}
 progress::-webkit-progress-value{background:repeating-linear-gradient(115deg,#ffc441 0 15px,#ff9820 15px 19px)}
 progress::-moz-progress-bar{background:#ffc441}
 i{display:inline-block;position:relative;overflow:hidden;width:.72em;height:.72em;border-radius:50%;background:#fff6e4;box-shadow:.046em .052em #ff4735;animation:spin .72s steps(10) infinite}
@@ -43,7 +43,7 @@ aside{display:none}
  aside{display:block;position:absolute;top:calc(50% + 32vw + 12px);text-align:center;font-size:14px;line-height:1.55;color:#fff6e4;pointer-events:none}
 }
 </style></head>
-<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Pick a swing, then tap the field to swing.<br>Pick a pitch, then tap your target.</aside>
+<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Pick a swing, then tap the field to swing.<br>Pick a pitch, then tap your target.</aside>
 <script src="Build/Web.loader.js"></script>
 <script>
 const game=document.getElementById('game')
@@ -111,8 +111,8 @@ window.exportSeason=text=>{
 }
 window.importSeason=()=>{
  const modal=document.createElement('dialog')
- modal.style.cssText="background:#211d47;color:#fff6e4;border:4px solid #ffc441;padding:32px;font: bold 18px system-ui"
- modal.innerHTML='<p>Load a Sandlot franchise</p><input type="file" accept=".json,application/json"><button>Cancel</button>'
+ modal.style.cssText="background:#172945;color:#fff6e4;border:4px solid #ffc441;padding:32px;font: bold 18px system-ui"
+ modal.innerHTML='<p>Load a Yay Baseball franchise</p><input type="file" accept=".json,application/json"><button>Cancel</button>'
  document.body.append(modal)
  modal.onclose=()=>{modal.remove();game.focus()}
  modal.querySelector('button').onclick=()=>modal.close()
@@ -127,7 +127,7 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=roster-13':url
+ return location.hostname.endsWith('.github.io')?url+'?v=juniper-roster-14':url
 }
 async function loadPark(){
  try{
@@ -140,7 +140,10 @@ async function loadPark(){
   window.parkBook=await response.json()
   }
  }catch{window.parkState=-1}
- createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:touchPlay?Math.min(2,window.devicePixelRatio||1,1152/game.clientWidth):1},p=>document.getElementById('bar').value=p).then(instance=>{window.sprint=instance;if(fieldReady)revealGame();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})
+ createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:touchPlay?Math.min(2,window.devicePixelRatio||1,1152/game.clientWidth):1},p=>{
+  document.getElementById('bar').value=p
+  document.getElementById('status').textContent=p<.35?'Opening the gates…':p<.85?'Warming up…':'Taking the field…'
+ }).then(instance=>{window.sprint=instance;if(fieldReady)revealGame();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})
 }
 loadPark()
 if(desktop)setInterval(()=>window.parkSignal('/heartbeat'),30000)
