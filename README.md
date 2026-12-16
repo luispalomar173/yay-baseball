@@ -8,6 +8,9 @@ Play a quick game or take a team from the sandlot to the majors. Turn your phone
 
 ## Franchise roster
 
+- **Catcher gear** — In the Locker, rotate your catcher, try a crouch and equip Home Plate, Throwback or Night Shift. The look follows whoever plays catcher. Watch a taken pitch replay for a close-up.
+- **Pack openings** — Pick Foil Rip, Gear Box or Card Flip in Packs. Use Free preview to compare them. Skipping a purchased pack’s animation keeps both rewards.
+
 - **Packs** — Choose **Add to roster** after opening a pack, then tap the player to replace. **Drop / Replace** sends a player to the Locker with their gear, training and stats. Use **Reserves** to bring them back.
 - **Lineup** — Tap two spots on the diamond to swap positions or bring in one of three bench players. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
 - **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Three free catcher kits with a rotating Locker preview and a new replay angle on taken pitches.
+- Three selectable pack animations, free previews and a two-card reward screen. Prices and odds stay the same.
+
 ## 2026-12-16: Franchise balance, energy and matchups
 
 ### New
