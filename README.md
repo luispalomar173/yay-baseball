@@ -6,6 +6,13 @@ Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unav
 
 Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
 
+## Franchise roster
+
+- **Packs** — Choose **Add to roster** after opening a pack, then tap the player to replace. **Drop / Replace** sends a player to the Locker with their gear, training and stats. Use **Reserves** to bring them back.
+- **Lineup** — Tap two spots on the diamond to swap positions or bring in one of three bench players. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
+- **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
+- **During a game** — Between pitches, tap **Bench** or **Bullpen**, or press **B**. Select the batter or an occupied base to pinch hit or run. A substitute keeps the batting spot and position for the rest of the game. Pitchers can return with their existing fatigue. Each arm recovers half its capacity after a game.
+
 ## On the field
 
 Runners decide automatically whether to take an extra base or tag up. Speed affects how fast they get there. Contact and Speed help them judge close plays. Glove ratings affect pickup and tag time, and Arm affects how quickly the throw reaches the base.
