@@ -13,6 +13,15 @@ Play a quick game or take a team from the sandlot to the majors. Turn your phone
 - **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
 - **During a game** — Between pitches, tap **Bench** or **Bullpen**, or press **B**. Select the batter or an occupied base to pinch hit or run. A substitute keeps the batting spot and position for the rest of the game. Pitchers can return with their existing fatigue. Each arm recovers half its capacity after a game.
 
+## Running the club
+
+- **Team OVR** — The Clubhouse rates both clubs overall and for hitting, fielding and pitching. The standings show every club's OVR.
+- **Matchup** — **Play game** opens both lineups with energy and pitches left. Rest a hitter, change the starter, use a drink or restore the team, then choose **Play ball**.
+- **Energy** — Starters lose energy every game and recover when they sit. Hitters under 70 energy play below their ratings. Restore the whole team for 100 credits, or use an energy drink from a pack on one player.
+- **Legend meter** — Every pack fills the meter, and dearer packs fill it faster. The pack that fills it brings a Legend player. Any Legend empties it.
+
+Franchises from earlier versions load automatically. Cards, gear and training carry over, and card ratings follow the new scale.
+
 ## On the field
 
 Runners decide automatically whether to take an extra base or tag up. Speed affects how fast they get there. Contact and Speed help them judge close plays. Glove ratings affect pickup and tag time, and Arm affects how quickly the throw reaches the base.
