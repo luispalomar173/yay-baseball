@@ -1,0 +1,26 @@
+# Changelog
+
+## 2026-12-16: Franchise balance, energy and matchups
+
+### New
+- Team OVR with hitting, fielding and pitching ratings in the Clubhouse, and OVR in the standings.
+- Matchup screen before each played game: both lineups, energy, pitches left, and quick changes.
+- Energy for every player. Starters tire, resting players recover, and hitters under 70 play up to 3 points below their ratings.
+- Restore the whole team for 100 credits.
+- Energy drinks refill one player. They can take the place of gear in a pack: 50% Rookie, 35% All Star, 20% MVP.
+
+### Changed
+- Legends have one standout rating instead of being great at everything. One Legend hitter now adds about 5 points of win rate in simulated Sandlot games, down from 15.
+- Pack prices are 150 / 300 / 600 credits, from 75 / 155 / 265.
+- Legend odds are 1% / 4% / 10%, from 6% / 15% / 32%.
+- A 40-point Legend meter replaces the guarantee every fifth pack. Packs add 1 / 3 / 6 points.
+- Gear adds 3 / 5 / 8 / 12, from 4 / 8 / 13 / 20. Each training level costs 20 credits more than the last, from 10.
+- Computer hitters in franchise games respond more to pitch grade and speed, and tired pitchers give up more runs.
+- Your original players and cards improve more with each promotion.
+
+### Fixed
+- A franchise game could crash after a pack pitcher joined the staff.
+
+### Saves
+- Earlier franchises load automatically. Cards, gear and training carry over, and card ratings follow the new scale.
+- Once saved, a franchise cannot be opened in an older version.

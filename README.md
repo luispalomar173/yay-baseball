@@ -42,4 +42,4 @@ Watch for the play at the bag. On a force, the defense needs the ball at the bas
 
 Your franchise saves in this browser on this device. Export a copy from Franchise before clearing site data or moving to a different browser. Use Load to restore it.
 
-[Crowd audio and license](credits.txt)
+[Changelog](CHANGELOG.md) · [Crowd audio and license](credits.txt)
