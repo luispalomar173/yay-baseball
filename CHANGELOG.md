@@ -1,5 +1,11 @@
 # Changelog
 
+## Fairer pay for partly simmed games · 2026-12-16
+
+- Credits for a franchise game now depend on how much of it you played. A game simmed partway pays between the sim rate (35) and the full play rate, based on the share of outs recorded while you were playing.
+- The game-over card shows the share you played, such as PLAYED 33%.
+- Win, playoff and title bonuses are unchanged.
+
 ## v1.3.0 · Catcher gear and pack openings · 2026-12-16
 
 - Three free catcher kits with a rotating Locker preview and a new replay angle on taken pitches.
