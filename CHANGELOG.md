@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## v1.3.0 · Catcher gear and pack openings · 2026-12-16
 
 - Three free catcher kits with a rotating Locker preview and a new replay angle on taken pitches.
-- Three selectable pack animations, free previews and a two-card reward screen. Prices and odds stay the same.
+- Foil Rip opens packs by default. Try Gear Box and Card Flip with Free preview. Each opening reveals two reward cards. Prices and odds stay the same.
 
 ## 2026-12-16: Franchise balance, energy and matchups
 
