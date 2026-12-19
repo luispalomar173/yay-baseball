@@ -2,7 +2,7 @@
 
 [Download Yay Baseball](https://github.com/luispalomar173/yay-baseball/releases/latest/download/Yay-Baseball.html) · [GitHub Pages](https://luispalomar173.github.io/yay-baseball/)
 
-Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unavailable, the download runs the same game. Use Franchise → Export and Load to move a team between versions.
+Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unavailable, the download runs the same game. Use **Franchise → Saves** to move a team between versions.
 
 Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
 
@@ -26,8 +26,8 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 ## Franchise roster
 
 - **Catcher gear** — In the Locker, rotate your catcher, try a crouch and equip Home Plate, Throwback or Night Shift. The look follows whoever plays catcher. Watch a taken pitch replay for a close-up.
-- **Pack openings** — Pick Foil Rip, Gear Box or Card Flip in Packs. Use Free preview to compare them. Skipping a purchased pack’s animation keeps both rewards.
-
+- **Pack openings** — Choose Foil Rip, Gear Box or Card Flip in **Packs → Settings**. Preview any style for free before choosing one. Skipping a purchased pack’s animation keeps both rewards.
+- **Locker** — Tap available gear to equip it. Tap it again to return it to your bag.
 - **Packs** — Choose **Add to roster** after opening a pack, then tap the player to replace. **Drop / Replace** sends a player to the Locker with their gear, training and stats. Use **Reserves** to bring them back.
 - **Lineup** — Tap two spots on the diamond to swap positions or bring in one of three bench players. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
 - **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
@@ -35,11 +35,13 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 
 ## Running the club
 
+- **Stats and Leaders** — Start with the key stats in **Simple**, or select **Advanced** for every column. Tap a column heading in Leaders to rank players by that stat.
 - **Team OVR** — The Clubhouse rates both clubs overall and for hitting, fielding and pitching. The standings show every club's OVR.
 - **Matchup** — **Play game** opens both lineups with energy and pitches left. Rest a hitter, change the starter, use a drink or restore the team, then choose **Play ball**.
-- **Energy** — Starters lose energy every game and recover when they sit. Hitters under 70 energy play below their ratings. Restore the whole team for 100 credits, or use an energy drink from a pack to do the same for free.
+- **Energy** — Check the bars for tired players. Rest them on the bench, restore the whole team for 100 credits or use a free energy drink.
 - **Auto lineup** — On the Lineup board, **Auto: best OVR** and **Auto: rest tired** pick your nine, and **Sort batting order** keeps them. All three bat the better hitters first.
-- **Legend meter** — Every pack fills the meter, and dearer packs fill it faster. The pack that fills it brings a Legend player. Any Legend empties it.
+- **Player odds** — Open **Odds & rules** in Packs for the full breakdown. You have a 60% chance of a hitter and a 40% chance of a pitcher when both are available at the rolled rarity. If you own every card for one role, you get the other. A completed rarity refunds half the pack price.
+- **Legend meter** — Rookie, All Star and MVP packs add 1, 3 and 6 points. The pack that reaches or passes 30 points guarantees a Legend. Any Legend resets the meter.
 
 Franchises from earlier versions load automatically. Cards, gear and training carry over, and card ratings follow the new scale.
 
@@ -61,6 +63,6 @@ Watch for the play at the bag. On a force, the defense needs the ball at the bas
 - **Pitching** — Aim with the pointer and press A, S, D, or F to throw the corresponding pitch. Press B for the bullpen.
 - **Pause** — Press Escape to pause or simulate ahead.
 
-Your franchise saves in this browser on this device. Export a copy from Franchise before clearing site data or moving to a different browser. Use Load to restore it.
+Your franchise saves in this browser on this device. Use **Franchise → Saves → Export file** before clearing site data or moving to a different browser. Choose **Load file** to restore your backup.
 
 [Changelog](CHANGELOG.md) · [Crowd audio and license](credits.txt)

@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.4.0 · Franchise menus and pack balance · 2026-12-19
+
+### Franchise menus
+
+- **Saves** brings Load file, Export file and New franchise together.
+- The Locker shows available and equipped gear for the selected player.
+- Choose a style in **Packs → Settings**. Free previews leave your selection unchanged.
+- **Stats** and **Leaders** start with a shorter table. Choose **Advanced** to see all columns.
+
+### More hitters in packs and clearer energy bars
+
+- Packs now give you a 60% chance of a hitter and a 40% chance of a pitcher whenever both are available at the rolled rarity.
+- The Legend meter fills at 30 points, down from 40. If you already have at least 30 points, your next pack guarantees a Legend.
+- Packs highlight Epic and Legend chances. Select **Odds & rules** to see every rarity and item chance.
+- Energy bars and short status labels help you spot tired players in the lineup, matchup and bench.
+
 ## Auto lineups, team drinks and a pause for each hitter · 2026-12-18
 
 - The Lineup board has three new buttons. **Auto: best OVR** starts your nine highest-rated hitters, reserves included. **Auto: rest tired** does the same but sits anyone under 70 energy when nine fresher hitters are available. **Sort batting order** keeps your nine. All three bat the better hitters first.
