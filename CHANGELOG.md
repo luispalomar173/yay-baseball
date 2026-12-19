@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.0 · Selling players, MVP drinks and short rotations · 2026-12-19
+
+### Sell players
+
+- Sell a player from the **Locker**, or straight from the pack reveal, for 20, 30, 40 or 50 credits by rarity (Base, Rare, Epic, Legend). Tap **Sell**, then **Confirm**.
+- Original pitchers sell for 20 credits. Original hitters stay with the club.
+- Gear can't be sold. A sold player's gear goes back to your bag. Their training is lost.
+- Your best reserve takes a sold hitter's or reliever's spot. A sold card can come out of a pack again.
+
+### MVP packs and rotations
+
+- Every MVP pack now adds a bonus energy drink on top of its player and item.
+- Selling a starter leaves that rotation slot open. You can also open a slot from the Pitchers board. Your rotation can run with two to five starters, who take turns in order without repeating or skipping anyone.
+
 ## v1.4.0 · Franchise menus and pack balance · 2026-12-19
 
 ### Franchise menus

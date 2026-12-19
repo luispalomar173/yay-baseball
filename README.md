@@ -27,10 +27,10 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 
 - **Catcher gear** — In the Locker, rotate your catcher, try a crouch and equip Home Plate, Throwback or Night Shift. The look follows whoever plays catcher. Watch a taken pitch replay for a close-up.
 - **Pack openings** — Choose Foil Rip, Gear Box or Card Flip in **Packs → Settings**. Preview any style for free before choosing one. Skipping a purchased pack’s animation keeps both rewards.
-- **Locker** — Tap available gear to equip it. Tap it again to return it to your bag.
+- **Locker** — Tap available gear to equip it. Tap it again to return it to your bag. **Sell** a player for 20, 30, 40 or 50 credits by rarity (original pitchers 20). Gear goes back to your bag and can't be sold.
 - **Packs** — Choose **Add to roster** after opening a pack, then tap the player to replace. **Drop / Replace** sends a player to the Locker with their gear, training and stats. Use **Reserves** to bring them back.
 - **Lineup** — Tap two spots on the diamond to swap positions or bring in one of three bench players. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
-- **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
+- **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. **Open slot** takes a starter out of the rotation, which runs with two to five starters in turn. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
 - **During a game** — Between pitches, tap **Bench** or **Bullpen**, or press **B**. Select the batter or an occupied base to pinch hit or run. A substitute keeps the batting spot and position for the rest of the game. Pitchers can return with their existing fatigue. Each arm recovers half its capacity after a game.
 
 ## Running the club
@@ -41,7 +41,7 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 - **Energy** — Check the bars for tired players. Rest them on the bench, restore the whole team for 100 credits or use a free energy drink.
 - **Auto lineup** — On the Lineup board, **Auto: best OVR** and **Auto: rest tired** pick your nine, and **Sort batting order** keeps them. All three bat the better hitters first.
 - **Player odds** — Open **Odds & rules** in Packs for the full breakdown. You have a 60% chance of a hitter and a 40% chance of a pitcher when both are available at the rolled rarity. If you own every card for one role, you get the other. A completed rarity refunds half the pack price.
-- **Legend meter** — Rookie, All Star and MVP packs add 1, 3 and 6 points. The pack that reaches or passes 30 points guarantees a Legend. Any Legend resets the meter.
+- **Legend meter** — Rookie, All Star and MVP packs add 1, 3 and 6 points. Every MVP pack also includes a bonus energy drink. The pack that reaches or passes 30 points guarantees a Legend. Any Legend resets the meter.
 
 Franchises from earlier versions load automatically. Cards, gear and training carry over, and card ratings follow the new scale.
 
