@@ -1,5 +1,10 @@
 # Changelog
 
+## Home parks · 2026-12-18
+
+- Each of the eight starting clubs has its own field, skyline and outfield dimensions. Check **View park** before choosing a host.
+- The home park affects home runs and how far a ball can roll in both played and simulated games.
+
 ## Fairer pay for partly simmed games · 2026-12-16
 
 - Credits for a franchise game now depend on how much of it you played. A game simmed partway pays between the sim rate (35) and the full play rate, based on the share of outs recorded while you were playing.

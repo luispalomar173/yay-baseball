@@ -6,6 +6,23 @@ Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unav
 
 Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
 
+## Home parks
+
+Choose **View park** to tour all eight fields. **Set home club** picks the host for Quick Game. **Back** keeps your original matchup. In Franchise, check the matchup screen for the day's park. Pause during a game to see the distances again.
+
+A 390-foot drive to center can clear the wall at Red Rock Park and stay in play at Star Summit. The same fences apply when you simulate a game. All distances below are in feet.
+
+| Home club | Park | LF | Left center | CF | Right center | RF |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Lightning | Dynamo Park | 350 | 382 | 398 | 359 | 316 |
+| Big bats | Crown Yard | 318 | 352 | 385 | 377 | 347 |
+| Sluggers | Red Rock Park | 331 | 355 | 373 | 350 | 328 |
+| Quick feet | Jetway Field | 340 | 393 | 408 | 386 | 338 |
+| Power arms | Star Summit | 354 | 390 | 420 | 392 | 354 |
+| Gloves | Breaker Bay | 346 | 370 | 402 | 345 | 310 |
+| Precision | Gearworks | 325 | 368 | 392 | 389 | 360 |
+| All-round | Juniper Park | 348 | 369 | 390 | 369 | 348 |
+
 ## Franchise roster
 
 - **Catcher gear** — In the Locker, rotate your catcher, try a crouch and equip Home Plate, Throwback or Night Shift. The look follows whoever plays catcher. Watch a taken pitch replay for a close-up.
