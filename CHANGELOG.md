@@ -1,5 +1,11 @@
 # Changelog
 
+## Auto lineups, team drinks and a pause for each hitter · 2026-12-18
+
+- The Lineup board has three new buttons. **Auto: best OVR** starts your nine highest-rated hitters, reserves included. **Auto: rest tired** does the same but sits anyone under 70 energy when nine fresher hitters are available. **Sort batting order** keeps your nine. All three bat the better hitters first.
+- An energy drink now refills the whole team, pitchers included, instead of one player. The Drink button sits next to Restore in the Clubhouse and on the matchup screen.
+- In a game you play, each new hitter's AT BAT card stays up until you press Space or Return, click the field or tap. Simulated play does not wait.
+
 ## Home parks · 2026-12-18
 
 - Each of the eight starting clubs has its own field, skyline and outfield dimensions. Check **View park** before choosing a host.

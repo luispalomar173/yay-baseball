@@ -37,7 +37,8 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 
 - **Team OVR** — The Clubhouse rates both clubs overall and for hitting, fielding and pitching. The standings show every club's OVR.
 - **Matchup** — **Play game** opens both lineups with energy and pitches left. Rest a hitter, change the starter, use a drink or restore the team, then choose **Play ball**.
-- **Energy** — Starters lose energy every game and recover when they sit. Hitters under 70 energy play below their ratings. Restore the whole team for 100 credits, or use an energy drink from a pack on one player.
+- **Energy** — Starters lose energy every game and recover when they sit. Hitters under 70 energy play below their ratings. Restore the whole team for 100 credits, or use an energy drink from a pack to do the same for free.
+- **Auto lineup** — On the Lineup board, **Auto: best OVR** and **Auto: rest tired** pick your nine, and **Sort batting order** keeps them. All three bat the better hitters first.
 - **Legend meter** — Every pack fills the meter, and dearer packs fill it faster. The pack that fills it brings a Legend player. Any Legend empties it.
 
 Franchises from earlier versions load automatically. Cards, gear and training carry over, and card ratings follow the new scale.
