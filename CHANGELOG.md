@@ -1,5 +1,39 @@
 # Changelog
 
+## v1.6.0 · Fielding, errors, steals and season awards · 2026-12-19
+
+### Fielding and positions
+
+- Every player has a natural position, shown on the Lineup board. Playing somewhere else costs glove points for that game: a little within the outfield or within the infield, more between them, and the most behind the plate. A stand-in catcher keeps their arm.
+- Errors happen and are recorded. A fielder can boot a ball or drop a fly, and a throw can sail wide. The line score now reads R H E and players have an E column.
+- Glove makes errors rarer. Arm makes wild throws rarer and throws out more runners from the outfield.
+- Every double-play try is shown, including the ones the runner beats.
+- An outfielder who can't reach a ball now visibly plays the hop instead of looking like they dropped it.
+- Runners tag and score on deep flies more often.
+
+### Stolen bases
+
+- With a runner on, press **E** or tap **Steal** before the pitch. The lead runner goes for second or third. Press again to call it off.
+- Computer clubs steal too. Stolen bases (SB) and times caught (CS) are in the stats.
+- The catcher's arm matters most. The throw can be wild or dropped, which is an error.
+
+### Lineup and bench
+
+- The bench holds up to five.
+- One **Auto lineup** button replaces the two old ones. It picks the nine, their positions and the DH together, keeps players where they field best and rests tired regulars when a fresh sub costs little.
+
+### Leagues and difficulty
+
+- City League and the Majors keep the same eight clubs, crests and parks, with stronger players: rival regulars average about 77 overall in City League and 93 in the Majors.
+- Playing by hand gets harder as you move up: a tighter timing window, a smaller sweet spot and wilder pitches from arms with poor command.
+
+### Season end and packs
+
+- The season ends with a walk through the standings, playoffs, Batter of the Year, Pitcher of the Year and your bonuses. Each award won by one of your players pays 100 credits.
+- A pack reveal shows how many players you own at the new player's position and how they rate, to help you keep or sell.
+
+Franchises from earlier versions load automatically.
+
 ## v1.5.0 · Selling players, MVP drinks and short rotations · 2026-12-19
 
 ### Sell players

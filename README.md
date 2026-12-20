@@ -29,7 +29,7 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 - **Pack openings** — Choose Foil Rip, Gear Box or Card Flip in **Packs → Settings**. Preview any style for free before choosing one. Skipping a purchased pack’s animation keeps both rewards.
 - **Locker** — Tap available gear to equip it. Tap it again to return it to your bag. **Sell** a player for 20, 30, 40 or 50 credits by rarity (original pitchers 20). Gear goes back to your bag and can't be sold.
 - **Packs** — Choose **Add to roster** after opening a pack, then tap the player to replace. **Drop / Replace** sends a player to the Locker with their gear, training and stats. Use **Reserves** to bring them back.
-- **Lineup** — Tap two spots on the diamond to swap positions or bring in one of three bench players. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
+- **Lineup** — Tap two spots on the diamond to swap positions or bring in one of up to five bench players. Each player has a natural position and loses glove points away from it, most of all at catcher. Select a batting order row and use **Move up** or **Move down** to change the order. The DH bats without fielding.
 - **Pitchers** — Tap two roles to swap pitchers. **Next** marks the next starter. **Open slot** takes a starter out of the rotation, which runs with two to five starters in turn. You can assign any pitcher to any of the four relief slots. Energy bars show how many pitches each arm has left before its limit.
 - **During a game** — Between pitches, tap **Bench** or **Bullpen**, or press **B**. Select the batter or an occupied base to pinch hit or run. A substitute keeps the batting spot and position for the rest of the game. Pitchers can return with their existing fatigue. Each arm recovers half its capacity after a game.
 
@@ -39,7 +39,9 @@ A 390-foot drive to center can clear the wall at Red Rock Park and stay in play 
 - **Team OVR** — The Clubhouse rates both clubs overall and for hitting, fielding and pitching. The standings show every club's OVR.
 - **Matchup** — **Play game** opens both lineups with energy and pitches left. Rest a hitter, change the starter, use a drink or restore the team, then choose **Play ball**.
 - **Energy** — Check the bars for tired players. Rest them on the bench, restore the whole team for 100 credits or use a free energy drink.
-- **Auto lineup** — On the Lineup board, **Auto: best OVR** and **Auto: rest tired** pick your nine, and **Sort batting order** keeps them. All three bat the better hitters first.
+- **Auto lineup** — On the Lineup board, **Auto lineup** picks your nine, their positions and the DH, keeps players where they field best and rests tired regulars. **Sort batting order** keeps your nine. Both bat the better hitters first.
+- **Leagues** — All three leagues have the same eight clubs. Rivals get stronger in City League and the Majors, and timing, the bat's sweet spot and pitch control get tighter when you play by hand.
+- **Season awards** — The season ends with standings, playoffs, Batter of the Year and Pitcher of the Year. Each award won by one of your players pays 100 credits.
 - **Player odds** — Open **Odds & rules** in Packs for the full breakdown. You have a 60% chance of a hitter and a 40% chance of a pitcher when both are available at the rolled rarity. If you own every card for one role, you get the other. A completed rarity refunds half the pack price.
 - **Legend meter** — Rookie, All Star and MVP packs add 1, 3 and 6 points. Every MVP pack also includes a bonus energy drink. The pack that reaches or passes 30 points guarantees a Legend. Any Legend resets the meter.
 
@@ -47,19 +49,21 @@ Franchises from earlier versions load automatically. Cards, gear and training ca
 
 ## On the field
 
-Runners decide automatically whether to take an extra base or tag up. Speed affects how fast they get there. Contact and Speed help them judge close plays. Glove ratings affect pickup and tag time, and Arm affects how quickly the throw reaches the base.
+Runners decide automatically whether to take an extra base or tag up. Speed affects how fast they get there. Contact and Speed help them judge close plays. Glove ratings affect pickup and tag time, and Arm affects how quickly the throw reaches the base. Fielders can boot a ball or throw wide for an error; better Glove and Arm make that rarer.
+
+With a runner on, call a steal before the pitch. The catcher's arm decides most of the race.
 
 Watch for the play at the bag. On a force, the defense needs the ball at the base first. On a tag play, the fielder also needs time to apply the tag. A foul ball leaves the runners where they started. A two-strike foul bunt is a strikeout.
 
 ## Touch controls
 
-- **Batting** — Select Normal, Contact, Power, or Bunt along the bottom. Tap anywhere on the field when the ball arrives. Aiming is automatic. With Bunt selected, tap once before the pitch reaches the plate to square up.
+- **Batting** — Select Normal, Contact, Power, or Bunt along the bottom. Tap **Steal** above them to send the lead runner. Tap anywhere on the field when the ball arrives. Aiming is automatic. With Bunt selected, tap once before the pitch reaches the plate to square up.
 - **Pitching** — Choose a pitch at the bottom, then tap the spot where you want it to land. You can aim outside the strike zone.
 - **Pause** — Tap II to pause or simulate ahead.
 
 ## Desktop controls
 
-- **Batting** — Aim with the pointer. A swings normally, S favors contact, D swings for power, and holding F bunts.
+- **Batting** — Aim with the pointer. A swings normally, S favors contact, D swings for power, and holding F bunts. Press E before the pitch to steal.
 - **Pitching** — Aim with the pointer and press A, S, D, or F to throw the corresponding pitch. Press B for the bullpen.
 - **Pause** — Press Escape to pause or simulate ahead.
 
