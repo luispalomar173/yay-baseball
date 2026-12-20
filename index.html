@@ -34,17 +34,23 @@ i:after{left:.48em}
 @media(prefers-reduced-motion:reduce){i{animation:none}}
 html,body{overflow:hidden;overscroll-behavior:none}
 canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-aside{display:none}
+/* On a phone or tablet the game fills the screen. The pages keep their shape in the middle
+   and the field runs out to the edges. Only the home bar at the bottom is left clear. A
+   phone held upright still gets the game sideways: the page turns it a quarter turn, so the
+   game stays in landscape even with the iPhone's rotation lock on. */
 @media(pointer:coarse){
- body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template-columns:minmax(0,1fr)}
- main{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))*1.6));box-shadow:none}
+ body{display:block}
+ main{position:fixed;inset:0 0 env(safe-area-inset-bottom) 0;width:auto;aspect-ratio:auto;box-shadow:none}
 }
 @media(pointer:coarse) and (orientation:portrait){
- aside{display:block;position:absolute;top:calc(50% + 32vw + 12px);text-align:center;font-size:14px;line-height:1.55;color:#fff6e4;pointer-events:none}
+ main{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+ h1{font-size:min(8.5vh,13.6vw,124px)}
+ small,section span{font-size:clamp(11px,min(1.6vh,2.55vw),22px)}
+ progress{height:clamp(10px,2.4vw,25px)}
 }
 </style></head>
-<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Drag on the field to aim the bat, tap to swing.<br>Pick a pitch, then tap your target.</aside>
-<script src="Build/Web.loader.js?v=b53e885c595a"></script>
+<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main>
+<script src="Build/Web.loader.js?v=f8d1da43d802"></script>
 <script>
 const game=document.getElementById('game')
 const query=new URLSearchParams(location.search)
@@ -55,11 +61,21 @@ let touchPlay=forced?forced==='touch':matchMedia('(pointer:coarse)').matches
 function control(point){
  if(window.sprint)window.sprint.SendMessage('Yay Baseball','TouchPlay',point)
 }
-// A point of the page in the game's 1152 x 720 space.
+// The game turned a quarter turn because a phone is held upright (see the style above).
+const upright=matchMedia('(pointer:coarse) and (orientation:portrait)')
+// A point of the page in the game's space: 720 high, and as wide as the screen at that
+// scale (1152 when the game has its own shape, more on a wide phone), from the left edge.
 function spot(e){
- const r=game.getBoundingClientRect()
- return[Math.floor(1152*(e.clientX-r.left)/r.width),Math.floor(720*(e.clientY-r.top)/r.height)]
+ const r=game.getBoundingClientRect(),w=game.clientWidth,h=game.clientHeight
+ let x=e.clientX-r.left,y=e.clientY-r.top
+ if(upright.matches){
+  const dx=x-r.width/2,dy=y-r.height/2
+  x=w/2+dy;y=h/2-dx
+ }
+ return[Math.floor(720*x/h),Math.floor(720*y/h)]
 }
+// As wide as the game's space is.
+const across=()=>720*game.clientWidth/game.clientHeight
 // Every finger that goes down is a tap for the game, so one thumb can aim while the other
 // swings. The first finger down on the field is also the aiming finger: while it stays down
 // the game hears how far it moved and drags the bat by that much.
@@ -73,7 +89,7 @@ game.addEventListener('pointerdown',e=>{
  }
  touchPlay=true
  const[x,y]=spot(e)
- if(x<0||x>=1152||y<0||y>=720)return
+ if(x<0||x>=across()||y<0||y>=720)return
  control(y*2048+x)
  if(aimId===null&&y>=80&&y<605){
   aimId=e.pointerId;aimX=x;aimY=y
@@ -92,6 +108,14 @@ function lift(e){if(e.pointerId===aimId)aimId=null}
 game.addEventListener('pointerup',lift)
 game.addEventListener('pointercancel',lift)
 game.addEventListener('contextmenu',event=>event.preventDefault())
+// Stop a game in progress when the page drops out of sight or the phone pulls something
+// over it (Control Center, Notification Center, a call). It waits on the time-out menu.
+function pauseGame(){if(window.sprint)window.sprint.SendMessage('Yay Baseball','AutoPause')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
+addEventListener('pagehide',pauseGame)
+// On a computer, clicking into another window shouldn't stop the game, so only touch
+// screens pause on losing focus. iPhone Safari loses focus for Control Center.
+addEventListener('blur',()=>{if(matchMedia('(pointer:coarse)').matches)pauseGame()})
 const desktop=location.hostname==='127.0.0.1'
 // The sandbox (playtest setups) exists only in the desktop app on this computer, never on the
 // public site. ?sandbox in the address opens it on a setup: ?sandbox&league=majors&ovr=95
@@ -159,8 +183,17 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=b53e885c595a':url
+ return location.hostname.endsWith('.github.io')?url+'?v=f8d1da43d802':url
 }
+// The page sizes the canvas itself, from its own width and height before any turn. Unity's own
+// sizing measures the box on screen, which a quarter turn swaps.
+const pixels=touchPlay?Math.min(2,window.devicePixelRatio||1,720/game.clientHeight):1
+function fitCanvas(){
+ const w=Math.round(game.clientWidth*pixels),h=Math.round(game.clientHeight*pixels)
+ if(w>0&&h>0&&(game.width!==w||game.height!==h)){game.width=w;game.height=h}
+}
+fitCanvas()
+addEventListener('resize',()=>requestAnimationFrame(fitCanvas))
 async function loadPark(){
  try{
   if(!desktop){
@@ -172,7 +205,7 @@ async function loadPark(){
   window.parkBook=await response.json()
   }
  }catch{window.parkState=-1}
- createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:touchPlay?Math.min(2,window.devicePixelRatio||1,1152/game.clientWidth):1},p=>{
+ createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:pixels,matchWebGLToCanvasSize:false},p=>{
   document.getElementById('bar').value=p
   document.getElementById('status').textContent=p<.35?'Opening the gates…':p<.85?'Warming up…':'Taking the field…'
  }).then(instance=>{window.sprint=instance;if(fieldReady)revealGame();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})

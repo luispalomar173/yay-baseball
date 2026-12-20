@@ -4,7 +4,7 @@
 
 Open the downloaded HTML file in Chrome to play offline. If GitHub Pages is unavailable, the download runs the same game. Use **Franchise → Saves** to move a team between versions.
 
-Play a quick game or take a team from the sandlot to the majors. Turn your phone sideways for the largest field.
+Play a quick game or take a team from the sandlot to the majors. On a phone the game fills the screen and always plays sideways, even with rotation lock on.
 
 ## Home parks
 
@@ -59,7 +59,7 @@ Watch for the play at the bag. On a force, the defense needs the ball at the bas
 
 - **Batting** — Hold a finger anywhere on the field and drag to aim the bat. It moves the way your finger does, so you never have to cover the ball. Tap to swing: a tap on the field with another finger uses the swing selected along the bottom (Normal, Contact, Power, or Bunt), and tapping Normal, Contact or Power while the pitch is on its way swings that way at once. Tap **Steal** above them to send the lead runner. With Bunt selected, tap once before the pitch reaches the plate to square up.
 - **Pitching** — Choose a pitch at the bottom, then tap the spot where you want it to land. You can aim outside the strike zone.
-- **Pause** — Tap II to pause or simulate ahead.
+- **Pause** — Tap II to pause or simulate ahead. The game also pauses itself when you pull down Control Center or Notification Center, or leave the page.
 
 ## Desktop controls
 

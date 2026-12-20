@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.8.0 · Full screen on phones · 2026-12-20
+
+### Phones and tablets
+
+- The game fills the whole screen. The field runs edge to edge, and the scoreboard and swing buttons stretch across. Buttons and menus stay the same size in the middle, clear of the notch, with room left for the home bar.
+- The game always plays sideways. Holding the phone upright, or having rotation lock on, still gives you the landscape game.
+- Pulling down Control Center or Notification Center, switching apps or locking the phone pauses a game in progress. Tap **Resume** to carry on.
+
+Franchises from earlier versions load automatically.
+
 ## v1.7.0 · Aim by hand on phones · 2026-12-19
 
 ### Phone and tablet controls
