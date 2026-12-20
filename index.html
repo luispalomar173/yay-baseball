@@ -50,7 +50,7 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 }
 </style></head>
 <body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main>
-<script src="Build/Web.loader.js?v=f8d1da43d802"></script>
+<script src="Build/Web.loader.js?v=16ba0a37fe42"></script>
 <script>
 const game=document.getElementById('game')
 const query=new URLSearchParams(location.search)
@@ -183,7 +183,7 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=f8d1da43d802':url
+ return location.hostname.endsWith('.github.io')?url+'?v=16ba0a37fe42':url
 }
 // The page sizes the canvas itself, from its own width and height before any turn. Unity's own
 // sizing measures the box on screen, which a quarter turn swaps.
