@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.7.0 · Aim by hand on phones · 2026-12-19
+
+### Phone and tablet controls
+
+- You now aim the bat yourself on a touch screen. Hold a finger anywhere on the field and drag: the bat's reach moves with it, a little further than your finger, so your finger never has to cover the ball.
+- Tap to swing. A tap on the field with another finger swings the swing you picked. Tapping Normal, Contact or Power while the pitch is on its way swings that way at once.
+- The bat no longer aims itself, so hitting on a phone takes the same skill as with a mouse. Putting your aiming finger down while a pitch is in the air counts as a tap and swings.
+- Pitching is unchanged: pick a pitch, then tap your target.
+
+### Saves
+
+- If your saved franchise can't be loaded, the game says autosave is unavailable and now leaves that save untouched, even if you start a new franchise. Loading a season file from **Franchise → Saves** replaces it and turns saving back on.
+
+Franchises from earlier versions load automatically.
+
 ## v1.6.0 · Fielding, errors, steals and season awards · 2026-12-19
 
 ### Fielding and positions

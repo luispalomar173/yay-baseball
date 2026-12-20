@@ -43,28 +43,60 @@ aside{display:none}
  aside{display:block;position:absolute;top:calc(50% + 32vw + 12px);text-align:center;font-size:14px;line-height:1.55;color:#fff6e4;pointer-events:none}
 }
 </style></head>
-<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Pick a swing, then tap the field to swing.<br>Pick a pitch, then tap your target.</aside>
-<script src="Build/Web.loader.js"></script>
+<body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main><aside><b>Turn sideways for a bigger field</b><br>Drag on the field to aim the bat, tap to swing.<br>Pick a pitch, then tap your target.</aside>
+<script src="Build/Web.loader.js?v=b53e885c595a"></script>
 <script>
 const game=document.getElementById('game')
-let touchPlay=matchMedia('(pointer:coarse)').matches
+const query=new URLSearchParams(location.search)
+// ?device=touch plays the touch controls with a mouse, and ?device=pointer keeps the mouse and
+// keys on a touch screen, so both ways to play can be tried on one machine.
+const forced=query.get('device')
+let touchPlay=forced?forced==='touch':matchMedia('(pointer:coarse)').matches
 function control(point){
  if(window.sprint)window.sprint.SendMessage('Yay Baseball','TouchPlay',point)
 }
+// A point of the page in the game's 1152 x 720 space.
+function spot(e){
+ const r=game.getBoundingClientRect()
+ return[Math.floor(1152*(e.clientX-r.left)/r.width),Math.floor(720*(e.clientY-r.top)/r.height)]
+}
+// Every finger that goes down is a tap for the game, so one thumb can aim while the other
+// swings. The first finger down on the field is also the aiming finger: while it stays down
+// the game hears how far it moved and drags the bat by that much.
+let aimId=null,aimX=0,aimY=0
 game.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0)return
- if(e.pointerType==='mouse'){
+ if(e.button!==0)return
+ if(forced==='pointer')return
+ if(e.pointerType==='mouse'&&forced!=='touch'){
   if(touchPlay){touchPlay=false;control(-1)}
   return
  }
  touchPlay=true
- const r=game.getBoundingClientRect()
- const x=Math.floor(1152*(e.clientX-r.left)/r.width)
- const y=Math.floor(720*(e.clientY-r.top)/r.height)
- if(x>=0&&x<1152&&y>=0&&y<720)control(y*2048+x)
+ const[x,y]=spot(e)
+ if(x<0||x>=1152||y<0||y>=720)return
+ control(y*2048+x)
+ if(aimId===null&&y>=80&&y<605){
+  aimId=e.pointerId;aimX=x;aimY=y
+  try{game.setPointerCapture(aimId)}catch{}
+ }
 },{capture:true})
+game.addEventListener('pointermove',e=>{
+ if(e.pointerId!==aimId)return
+ const[x,y]=spot(e)
+ const dx=Math.max(-511,Math.min(511,x-aimX)),dy=Math.max(-511,Math.min(511,y-aimY))
+ if(!dx&&!dy)return
+ aimX+=dx;aimY+=dy
+ if(window.sprint)window.sprint.SendMessage('Yay Baseball','TouchAim',(dy+512)*1024+dx+512)
+})
+function lift(e){if(e.pointerId===aimId)aimId=null}
+game.addEventListener('pointerup',lift)
+game.addEventListener('pointercancel',lift)
 game.addEventListener('contextmenu',event=>event.preventDefault())
 const desktop=location.hostname==='127.0.0.1'
+// The sandbox (playtest setups) exists only in the desktop app on this computer, never on the
+// public site. ?sandbox in the address opens it on a setup: ?sandbox&league=majors&ovr=95
+window.parkSandbox=''
+try{if(desktop)window.parkSandbox=query.has('sandbox')?decodeURIComponent(location.search.slice(1)):'allowed'}catch{}
 const slot='yay-baseball.franchise.v1'
 let saved=null
 let fieldReady=false
@@ -127,7 +159,7 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=fielding-steals-21':url
+ return location.hostname.endsWith('.github.io')?url+'?v=b53e885c595a':url
 }
 async function loadPark(){
  try{

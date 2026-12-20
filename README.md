@@ -57,7 +57,7 @@ Watch for the play at the bag. On a force, the defense needs the ball at the bas
 
 ## Touch controls
 
-- **Batting** — Select Normal, Contact, Power, or Bunt along the bottom. Tap **Steal** above them to send the lead runner. Tap anywhere on the field when the ball arrives. Aiming is automatic. With Bunt selected, tap once before the pitch reaches the plate to square up.
+- **Batting** — Hold a finger anywhere on the field and drag to aim the bat. It moves the way your finger does, so you never have to cover the ball. Tap to swing: a tap on the field with another finger uses the swing selected along the bottom (Normal, Contact, Power, or Bunt), and tapping Normal, Contact or Power while the pitch is on its way swings that way at once. Tap **Steal** above them to send the lead runner. With Bunt selected, tap once before the pitch reaches the plate to square up.
 - **Pitching** — Choose a pitch at the bottom, then tap the spot where you want it to land. You can aim outside the strike zone.
 - **Pause** — Tap II to pause or simulate ahead.
 
