@@ -1,5 +1,43 @@
 # Changelog
 
+## v1.9.0 · Pick your Legend · 2026-12-25
+
+### Pick your Legend
+
+- Filling the Legend meter to 30 now opens its own reveal, and you choose one of three Legends to add to your team.
+- The three always play different positions, with at least one hitter and one pitcher while you still have both left to find. Relievers and closers count as one position, so you won't be offered both.
+- You still get the pack's item. If you close the game before choosing, the same three are waiting when you come back.
+
+### Cameras and bat marker
+
+- A ball in play now keeps one steady, zoomed-out view until the play is over, with no more zooming into the outfield or onto an error. Pick from Follow (the default), Press box, Baseline or Blimp.
+- Change the bat marker's shape (Ring, Bat, Corners or Dot), color and visibility. The area it covers still comes from your hitter's rating.
+- Both are in **Settings** on the main menu, or **Bat marker & camera** on the pause menu.
+
+### On the field
+
+- Direct your runners on a ball in play: **Go**, **Hold**, **Advance All** or **Retreat All**. Leave them alone and they still run on their own.
+- **Double steal** sends the runners on first and second when third is open.
+- Swap in a fielder between pitches in Franchise, from **Bullpen → Defense**.
+- Switch hitters bat from the side opposite the pitcher's throwing hand. Matchup lineups show R, L or S.
+- Parks grow with your league, from a practice field with benches to full stands in the Majors. All of them have dugouts or benches, an on-deck hitter and base coaches.
+- An arrow on the scoreboard shows the top or bottom of the inning.
+- The hole in the pitcher's glove is closed.
+
+### Running the club
+
+- **Best OVR** and **Rotate low energy** on the matchup screen set your lineup before a game. They replace **Auto lineup** on the Lineup board.
+- **Train / Gear** lists every player you own, reserves included, and sorts by the rating you want to raise.
+
+### Phones and tablets
+
+- The bat returns to the middle before every pitch.
+- Turning the phone no longer disturbs the game.
+- Opened from the iPhone Home Screen, the buttons along the top now respond when the phone is sideways, and opening the game sideways fills the screen.
+- Using Share in Safari no longer shows an error.
+
+Franchises from earlier versions load automatically.
+
 ## v1.8.0 · Full screen on phones · 2026-12-20
 
 ### Phones and tablets
