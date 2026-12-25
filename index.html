@@ -37,20 +37,21 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 /* On a phone or tablet the game fills the screen. The pages keep their shape in the middle
    and the field runs out to the edges. Only the home bar at the bottom is left clear. A
    phone held upright still gets the game sideways: the page turns it a quarter turn, so the
-   game stays in landscape even with the iPhone's rotation lock on. */
+   game stays in landscape with the iPhone's rotation lock on or off. --turn is the way the
+   phone was last held sideways, so tipping it upright leaves the picture where it was. */
 @media(pointer:coarse){
  body{display:block}
  main{position:fixed;inset:0 0 env(safe-area-inset-bottom) 0;width:auto;aspect-ratio:auto;box-shadow:none}
 }
 @media(pointer:coarse) and (orientation:portrait){
- main{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+ main{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(var(--turn,90deg))}
  h1{font-size:min(8.5vh,13.6vw,124px)}
  small,section span{font-size:clamp(11px,min(1.6vh,2.55vw),22px)}
  progress{height:clamp(10px,2.4vw,25px)}
 }
 </style></head>
 <body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main>
-<script src="Build/Web.loader.js?v=830e2056631d"></script>
+<script src="Build/Web.loader.js?v=45195f2116dd"></script>
 <script>
 const game=document.getElementById('game')
 const query=new URLSearchParams(location.search)
@@ -63,6 +64,15 @@ function control(point){
 }
 // The game turned a quarter turn because a phone is held upright (see the style above).
 const upright=matchMedia('(pointer:coarse) and (orientation:portrait)')
+// Which way that quarter turn goes: 1 clockwise, -1 the other way. It follows the side the phone
+// was last held on, so the game stays put on the glass when iOS flips the page to portrait.
+let turn=1
+function followPhone(){
+ const angle=window.orientation??screen.orientation?.angle??0
+ if(!upright.matches&&angle%180!==0)turn=(angle+360)%360===270?-1:1
+ document.documentElement.style.setProperty('--turn',turn*90+'deg')
+}
+followPhone()
 // A point of the page in the game's space: 720 high, and as wide as the screen at that
 // scale (1152 when the game has its own shape, more on a wide phone), from the left edge.
 function spot(e){
@@ -70,7 +80,7 @@ function spot(e){
  let x=e.clientX-r.left,y=e.clientY-r.top
  if(upright.matches){
   const dx=x-r.width/2,dy=y-r.height/2
-  x=w/2+dy;y=h/2-dx
+  x=w/2+turn*dy;y=h/2-turn*dx
  }
  return[Math.floor(720*x/h),Math.floor(720*y/h)]
 }
@@ -134,6 +144,10 @@ window.parkSignal=path=>{
  if(path==='/frame'){fieldReady=true;requestAnimationFrame(revealGame)}
  if(desktop)fetch(path).catch(()=>{})
 }
+// Look-and-feel choices (the bat marker, the camera) belong to this device, not to the franchise.
+const taste='yay-baseball.settings.v1'
+window.recallTaste=()=>{try{return localStorage.getItem(taste)||''}catch{return''}}
+window.keepTaste=text=>{try{localStorage.setItem(taste,text)}catch{}}
 let pending=Promise.resolve()
 window.parkState=1
 window.savePark=text=>{
@@ -183,7 +197,7 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=830e2056631d':url
+ return location.hostname.endsWith('.github.io')?url+'?v=45195f2116dd':url
 }
 // The page sizes the canvas itself, from its own width and height before any turn. Unity's own
 // sizing measures the box on screen, which a quarter turn swaps.
@@ -193,7 +207,15 @@ function fitCanvas(){
  if(w>0&&h>0&&(game.width!==w||game.height!==h)){game.width=w;game.height=h}
 }
 fitCanvas()
-addEventListener('resize',()=>requestAnimationFrame(fitCanvas))
+// Watch the canvas itself: after a turn iPhone Safari can report the old size for a moment and
+// move its own bars later, and every one of those steps lands here.
+new ResizeObserver(fitCanvas).observe(game)
+// A finger that was aiming before the turn is measured in the old direction, so let it go.
+function turned(){aimId=null;followPhone();fitCanvas()}
+addEventListener('resize',turned)
+addEventListener('orientationchange',turned)
+upright.addEventListener('change',turned)
+screen.orientation?.addEventListener?.('change',turned)
 async function loadPark(){
  try{
   if(!desktop){
