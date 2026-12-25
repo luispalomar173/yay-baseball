@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.10.0 · New names and home crowds · 2026-12-25
+
+### New names
+
+- Players have new names of all lengths, from Bo Ng to Bartholomew Whitfield. The league is still half girls and half boys, and no two players share a full name.
+- Long names fit. They shrink a little to stay on one line, or show a first initial in the tightest spots, such as the cards on the Lineup board.
+- Players on your saved team get new names too, apart from Alex Mori. Their ratings, stats, training and gear stay the same.
+
+### Ballparks
+
+- Drives that hit the outfield wall now bounce off it, and fielders chase the rebound.
+- Walls have their own heights. Crown Yard has a 37-foot wall in left, and Breaker Bay's is 24 feet in right.
+- Crown Yard, Jetway Field, Star Summit, Breaker Bay and Gearworks have new distances. Right center at Breaker Bay is now 411 feet.
+- Each park has its own mowing pattern, clay and warning track, and the crowd wears the home club's colors.
+
+### On the field
+
+- The bases, mound and fences now share one scale.
+- Runners round the bags more smoothly, and their strides match the ground they cover.
+
+Franchises from earlier versions load automatically.
+
 ## v1.9.0 · Pick your Legend · 2026-12-25
 
 ### Pick your Legend

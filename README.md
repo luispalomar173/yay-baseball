@@ -10,7 +10,7 @@ Play a quick game or take a team from the sandlot to the majors. On a phone the 
 
 Choose **View park** to tour all eight fields. **Set home club** picks the host for Quick Game. **Back** keeps your original matchup. In Franchise, check the matchup screen for the day's park. Pause during a game to see the distances again.
 
-A 390-foot drive to center can clear the wall at Red Rock Park and stay in play at Star Summit. The same fences apply when you simulate a game. All distances below are in feet.
+A 390-foot drive to center can clear the wall at Red Rock Park and stay in play at Star Summit. Wall heights differ too, up to 37 feet in left at Crown Yard, and a drive off the wall bounces back into play. The same fences apply when you simulate a game. All distances below are in feet.
 
 | Home club | Park | LF | Left center | CF | Right center | RF |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
