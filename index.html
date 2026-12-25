@@ -43,6 +43,11 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
  body{display:block}
  main{position:fixed;inset:0 0 env(safe-area-inset-bottom) 0;width:auto;aspect-ratio:auto;box-shadow:none}
 }
+/* Opened from the Home Screen, an iPhone keeps every tap in the top 20 points of a sideways
+   screen for itself, so the game starts below them. */
+@media(pointer:coarse) and (orientation:landscape){
+ .homescreen main{top:20px}
+}
 @media(pointer:coarse) and (orientation:portrait){
  main{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(var(--turn,90deg))}
  h1{font-size:min(8.5vh,13.6vw,124px)}
@@ -51,7 +56,7 @@ canvas{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;use
 }
 </style></head>
 <body><main><canvas id="game" width="1152" height="720" tabindex="0"></canvas><section id="loading"><small>JUNIPER PARK</small><h1 aria-label="Yay Baseball">YAY <b>BASEBALL</b> <i aria-hidden="true"></i></h1><progress aria-label="Loading game" id="bar" max="1" value="0"></progress><span id="status">Warming up…</span></section></main>
-<script src="Build/Web.loader.js?v=45195f2116dd"></script>
+<script src="Build/Web.loader.js?v=299c8eb0cd8c"></script>
 <script>
 const game=document.getElementById('game')
 const query=new URLSearchParams(location.search)
@@ -197,11 +202,27 @@ window.importSeason=()=>{
  modal.showModal()
 }
 function buildAsset(url){
- return location.hostname.endsWith('.github.io')?url+'?v=45195f2116dd':url
+ return location.hostname.endsWith('.github.io')?url+'?v=299c8eb0cd8c':url
 }
 // The page sizes the canvas itself, from its own width and height before any turn. Unity's own
 // sizing measures the box on screen, which a quarter turn swaps.
 const pixels=touchPlay?Math.min(2,window.devicePixelRatio||1,720/game.clientHeight):1
+// Opened from the Home Screen with the phone already sideways, iOS leaves the gap for the upright
+// status bar above the page. Letting go of the whole screen and asking for it again clears it.
+const homeScreen=navigator.standalone===true
+document.documentElement.classList.toggle('homescreen',homeScreen)
+const viewport=document.querySelector('meta[name=viewport]'),wholeScreen=viewport.content
+let gapTimer=0
+function closeGap(tries=3){
+ clearTimeout(gapTimer)
+ if(!homeScreen)return
+ gapTimer=setTimeout(()=>{
+  if(!tries||upright.matches||outerHeight-innerHeight<10)return
+  viewport.content=wholeScreen.replace('viewport-fit=cover','viewport-fit=auto')
+  gapTimer=setTimeout(()=>{viewport.content=wholeScreen;closeGap(tries-1)},150)
+ },500)
+}
+closeGap()
 function fitCanvas(){
  const w=Math.round(game.clientWidth*pixels),h=Math.round(game.clientHeight*pixels)
  if(w>0&&h>0&&(game.width!==w||game.height!==h)){game.width=w;game.height=h}
@@ -213,9 +234,12 @@ new ResizeObserver(fitCanvas).observe(game)
 // A finger that was aiming before the turn is measured in the old direction, so let it go.
 function turned(){aimId=null;followPhone();fitCanvas()}
 addEventListener('resize',turned)
-addEventListener('orientationchange',turned)
+addEventListener('orientationchange',()=>{turned();viewport.content=wholeScreen;closeGap()})
 upright.addEventListener('change',turned)
 screen.orientation?.addEventListener?.('change',turned)
+// Unity shows a box for any script error on the page. Safari's Share runs a script of its own that
+// fails here, and the browser reports it with no file or line. The game's own errors say more.
+function foreignError(message,file,line){return message.trim()==='Script error.'&&!file&&!line}
 async function loadPark(){
  try{
   if(!desktop){
@@ -227,7 +251,7 @@ async function loadPark(){
   window.parkBook=await response.json()
   }
  }catch{window.parkState=-1}
- createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:pixels,matchWebGLToCanvasSize:false},p=>{
+ createUnityInstance(game,{dataUrl:buildAsset('Build/Web.data'),frameworkUrl:buildAsset('Build/Web.framework.js'),codeUrl:buildAsset('Build/Web.wasm'),streamingAssetsUrl:'StreamingAssets',companyName:'Local',productName:'Yay Baseball',productVersion:'3.0',devicePixelRatio:pixels,matchWebGLToCanvasSize:false,errorHandler:foreignError},p=>{
   document.getElementById('bar').value=p
   document.getElementById('status').textContent=p<.35?'Opening the gates…':p<.85?'Warming up…':'Taking the field…'
  }).then(instance=>{window.sprint=instance;if(fieldReady)revealGame();window.parkSignal('/ready')}).catch(e=>{window.parkSignal('/error');document.getElementById('status').textContent=String(e)})
